@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>谷歌 Search Console MCP 被扒出来了：用 AI 看 SEO / GEO 数据前必须弄清的 5 件事｜癸卯先生的 SEO / GEO 博客</title>
+  <meta name="description" content="谷歌没公开的 Search Console MCP 被扒出来了。用 AI 看 SEO / GEO 和 AI 搜索数据前，先弄清 GENERATIVE_AI、只读权限和新站收录这 5 件事。">
+  <meta name="author" content="癸卯先生">
+  <link rel="canonical" href="https://yu6047641-sketch.github.io/posts/2026-12-23-search-console-mcp/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="癸卯先生的 SEO / GEO 博客">
+  <meta property="og:title" content="谷歌 Search Console MCP 被扒出来了：用 AI 看 SEO / GEO 数据前必须弄清的 5 件事｜癸卯先生的 SEO / GEO 博客">
+  <meta property="og:description" content="谷歌没公开的 Search Console MCP 被扒出来了。用 AI 看 SEO / GEO 和 AI 搜索数据前，先弄清 GENERATIVE_AI、只读权限和新站收录这 5 件事。">
+  <meta property="og:url" content="https://yu6047641-sketch.github.io/posts/2026-12-23-search-console-mcp/">
+  <meta property="article:published_time" content="2026-12-23">
+  <meta property="article:author" content="癸卯先生">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="谷歌 Search Console MCP 被扒出来了：用 AI 看 SEO / GEO 数据前必须弄清的 5 件事｜癸卯先生的 SEO / GEO 博客">
+  <meta name="twitter:description" content="谷歌没公开的 Search Console MCP 被扒出来了。用 AI 看 SEO / GEO 和 AI 搜索数据前，先弄清 GENERATIVE_AI、只读权限和新站收录这 5 件事。">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "谷歌 Search Console MCP 被扒出来了：用 AI 看 SEO / GEO 数据前必须弄清的 5 件事｜癸卯先生的 SEO / GEO 博客",
+  "description": "谷歌没公开的 Search Console MCP 被扒出来了。用 AI 看 SEO / GEO 和 AI 搜索数据前，先弄清 GENERATIVE_AI、只读权限和新站收录这 5 件事。",
+  "author": {
+    "@type": "Person",
+    "name": "癸卯先生",
+    "url": "https://x.com/ruoshui_ai"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "癸卯先生",
+    "url": "https://x.com/ruoshui_ai"
+  },
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "inLanguage": "zh-CN",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://yu6047641-sketch.github.io/posts/2026-12-23-search-console-mcp/"
+  }
+}
+  </script>
+  <style>
+/* 癸卯先生的 SEO / GEO 博客 —— 全站样式 */
+:root {
+  --ink: #1d2433;
+  --muted: #5b6678;
+  --line: #e3e7ee;
+  --bg: #f7f8fb;
+  --card: #ffffff;
+  --brand: #0f1a30;
+  --accent: #b7791f;
+  --link: #1a56b0;
+  --code-bg: #f1f4f9;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", "Source Han Sans SC", sans-serif;
+  font-size: 17px;
+  line-height: 1.85;
+}
+a { color: var(--link); text-decoration: none; }
+a:hover, a:focus { text-decoration: underline; }
+img { max-width: 100%; height: auto; display: block; }
+
+.wrap { width: 100%; max-width: 820px; margin: 0 auto; padding: 0 20px; }
+
+/* 顶部站名栏 */
+.site-header { background: var(--brand); color: #fff; border-bottom: 4px solid #ffc43d; }
+.site-header .wrap { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding-top: 18px; padding-bottom: 18px; }
+.site-title { font-size: 1.35rem; font-weight: 700; color: #fff; }
+.site-title:hover { text-decoration: none; color: #ffc43d; }
+.site-tagline { color: #b8c4d8; font-size: 0.95rem; }
+/* 全站导航 */
+.site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin-left: auto; }
+.site-nav a { color: #d7e0ee; font-size: 0.95rem; padding: 6px 2px; }
+.site-nav a:hover, .site-nav a:focus { color: #ffc43d; text-decoration: none; }
+.site-nav a[aria-current="page"] { color: #ffc43d; font-weight: 700; }
+
+
+main.wrap { padding: 32px 20px 48px; }
+
+/* 首页介绍 */
+.intro { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px 26px; margin-bottom: 36px; }
+.intro h1 { margin: 0 0 6px; font-size: 1.8rem; line-height: 1.4; }
+.intro .tagline { margin: 0 0 14px; color: var(--accent); font-size: 1.15rem; font-weight: 600; }
+.intro p { margin: 0; }
+
+/* 文章列表 */
+.section-title { font-size: 1.3rem; margin: 0 0 16px; padding-left: 12px; border-left: 5px solid #ffc43d; }
+.post-list { list-style: none; margin: 0; padding: 0; }
+.post-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin-bottom: 24px; }
+.post-card .thumb img { width: 100%; aspect-ratio: 5 / 2; object-fit: cover; }
+.post-card .body { padding: 20px 24px 24px; }
+.post-card h3 { margin: 0 0 8px; font-size: 1.35rem; line-height: 1.5; }
+.post-card h3 a { color: var(--ink); }
+.post-card h3 a:hover { color: var(--link); }
+.post-meta { color: var(--muted); font-size: 0.92rem; margin: 0 0 10px; }
+.post-excerpt { margin: 0 0 14px; }
+.read-link { font-weight: 600; }
+
+/* 文章页 */
+.article { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 32px 36px 40px; }
+.breadcrumb { font-size: 0.92rem; color: var(--muted); margin: 0 0 18px; }
+.article h1 { font-size: 2rem; line-height: 1.45; margin: 0 0 12px; }
+.article .post-meta { margin-bottom: 20px; }
+.cover { margin: 0 0 28px; }
+.cover img { width: 100%; border-radius: 10px; }
+.content { font-size: 1.06rem; }
+.content p { margin: 0 0 1.1em; }
+.content h2 { font-size: 1.45rem; line-height: 1.5; margin: 2.2em 0 0.8em; padding-left: 12px; border-left: 5px solid #ffc43d; }
+.content ul, .content ol { padding-left: 1.5em; margin: 0 0 1.1em; }
+.content li { margin: 0.3em 0; }
+.content pre {
+  background: var(--code-bg);
+  border: 1px solid #d9e0ea;
+  border-left: 4px solid #8fa3c1;
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin: 0 0 1.2em;
+  overflow-x: auto;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+.content pre code {
+  font-family: "SFMono-Regular", Menlo, Consolas, "Noto Sans Mono CJK SC", "Microsoft YaHei", monospace;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.content p > code, .content li > code {
+  background: var(--code-bg); padding: 2px 6px; border-radius: 4px; font-size: 0.95em;
+}
+.content hr { border: 0; border-top: 1px solid var(--line); margin: 2.4em 0 1.6em; }
+.content .faq-q strong { color: var(--brand); }
+.sources { font-size: 0.98rem; }
+.sources li a, .content li a, .content p a { word-break: break-all; }
+.x-original {
+  margin-top: 32px; padding: 16px 20px; background: #fff8e6; border: 1px solid #f3dfa4; border-radius: 10px;
+}
+.x-original p { margin: 0; }
+.service-cta {
+  margin-top: 20px; padding: 16px 20px; background: #fff8e6; border: 1px solid #f3dfa4; border-radius: 10px;
+}
+.service-cta p { margin: 0; }
+.back-home { margin-top: 28px; }
+
+/* 相关阅读 */
+.related-posts {
+  margin-top: 36px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+.related-posts h2 {
+  margin: 0 0 12px;
+  padding-left: 12px;
+  border-left: 5px solid #ffc43d;
+  color: var(--ink);
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+.related-posts ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.related-posts li {
+  margin: 0;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.65;
+}
+.related-posts li:last-child { border-bottom: 0; }
+.related-posts a { color: var(--link); }
+
+/* 页脚 */
+.site-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 0.92rem; padding: 22px 0 30px; }
+.site-footer p { margin: 0; }
+
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  .site-nav { width: 100%; margin-left: 0; }
+  .site-nav a { min-height: 44px; padding: 8px 6px; display: inline-flex; align-items: center; }
+  .intro { padding: 18px 18px; }
+  .intro h1 { font-size: 1.45rem; }
+  .article { padding: 22px 18px 28px; border-radius: 10px; }
+  .article h1 { font-size: 1.5rem; }
+  .content h2 { font-size: 1.25rem; }
+  .post-card .body { padding: 16px 18px 20px; }
+}
+.site-footer a, time { white-space: nowrap; }
+
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="/">癸卯先生的 SEO / GEO 博客</a>
+    <span class="site-tagline">普通人也能用 AI 创造新机会</span>
+    <nav class="site-nav" aria-label="全站导航">
+      <a href="/">首页</a>
+      <a href="/services/">服务</a>
+      <a href="/about/">关于</a>
+      <a href="https://x.com/ruoshui_ai" rel="me noopener" target="_blank">X 账号</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article class="article">
+    <p class="breadcrumb"><a href="../../">首页</a></p>
+    <header>
+      <h1>谷歌 Search Console MCP 被扒出来了：用 AI 看 SEO / GEO 数据前必须弄清的 5 件事</h1>
+      <p class="post-meta">作者：<a href="https://x.com/ruoshui_ai" rel="author me noopener" target="_blank">癸卯先生</a> · 发布日期：<time datetime="2026-12-23">2026 年 12 月 23 日</time></p>
+    </header>
+    <div class="content">
+<p>谷歌没发公告，但 Search Console 已经悄悄有了一个能直接给 AI 用的接口。</p>
+<p>【SEO / GEO 热点拆解：谷歌没公开的 Search Console MCP 被扒出来了，用 AI 看数据前先弄清这几件事】</p>
+<p>北京时间今天凌晨 02:40，Search Engine Roundtable 发文说，谷歌在 <a href="https://searchconsole.googleapis.com/mcp" rel="noopener" target="_blank">https://searchconsole.googleapis.com/mcp</a> 上跑着一个 Search Console 的 MCP 服务，但官方从没宣布过。</p>
+<p>MCP 说白了就是给 AI 接外部工具用的一套接口。接上以后，你直接跟 AI 说「帮我看看上周哪些页面曝光掉了」，它就能自己去拉 Search Console 的数据，不用你导出表格再贴给它。</p>
+<p>最先是几位 SEO 在 X 和 LinkedIn 上发现的。LinkedIn 上 Christian Amling 说自己测了一下，点击、曝光、点击率、排名都能直接从谷歌拿，AI Overviews 和 AI Mode 的数据也能通过 GENERATIVE_AI 这个参数拿到。</p>
+<p>我也直接问了一下这个地址，不带任何登录信息，它确实回了工具清单，只有两个，而且都标着只读：</p>
+<p>一是 sites_list，列出你能访问的资源；</p>
+<p>二是 query，查搜索表现数据，参数里确实有 GENERATIVE_AI，意思是只看生成式 AI 功能里的表现。</p>
+<p>另外，谷歌 API 文档的索引页里也搜不到 MCP 的字样。</p>
+<p>但别急着兴奋，它能做的事比完整的 API 少。SaaS Link Building 实测后写道，公开 API 有 11 个方法，这个 MCP 只对应其中 2 个。查网址收录状态的 URL 检查、站点地图相关的操作全都没有，能改账号的操作也一个没有。</p>
+<p>AI 数据这块也有边界。谷歌 12 月 9 日的官方说明写得很清楚：生成式 AI 数据不包含平均排名，也不提供按搜索词拆分。早期测试的人说，让这个 MCP 按搜索词拉 AI 数据会报错，跟官方规则是对得上的。</p>
+<p>我的看法是：方向是对的，以后让 AI 帮你盯数据会越来越顺手，但现在它还是个没人认领的接口。谷歌没写文档，哪天改了或者关了，不会提前通知你。</p>
+<p>普通站长和做内容的，我建议这样用：</p>
+<p>一、可以拿来试，别拿来当每天的固定报表。想让 AI 帮你做周报、找掉量页面，可以玩一玩。真要稳定出数，还是用官方 API 或者导出到 BigQuery。</p>
+<p>二、授权只给只读。它本身就不能改你的账号，没必要给更大的权限。自己建的授权应用记一下给了谁，不用了就收回。</p>
+<p>三、查收录、看站点地图，还是回 Search Console 网页或者官方 API。新站尤其别跳过这一步。</p>
+<p>四、看 AI 搜索表现，按页面看，别指望按搜索词看。挑出在 AI Overviews、AI Mode 里有曝光的页面，看看它们写了什么、跟没曝光的页面差在哪，比纠结某个词更有用。</p>
+<p>五、AI 能帮你更快看到数据，但数据不会自己变好。页面有没有被收录、内容有没有别人给不了的东西，还是得你自己去做。</p>
+<p>我自己的博客现在也还卡在收录这一步，首页已经被谷歌收了，昨天上午抽查的文章页还是「Google 无法识别此网址」。这种时候，再方便的看数工具也帮不上忙，先让谷歌认识这些页面才是正事。</p>
+<p>你会让 AI 直接连上自己的 Search Console 帮你看数据吗？还是觉得后台数据还是自己看更放心？</p>
+<p>来源：</p>
+<ul class="sources">
+<li>Search Engine Roundtable：<a href="https://www.seroundtable.com/google-search-console-mcp-42834.html" rel="noopener" target="_blank">https://www.seroundtable.com/google-search-console-mcp-42834.html</a></li>
+<li>SaaS Link Building 实测：<a href="https://saaslinkbuilding.com/blog/search-console-mcp-server-endpoint/" rel="noopener" target="_blank">https://saaslinkbuilding.com/blog/search-console-mcp-server-endpoint/</a></li>
+<li>谷歌 Search Central 博客（12 月 9 日）：<a href="https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms" rel="noopener" target="_blank">https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms</a></li>
+</ul>
+<p>#SEO #GEO #AI搜索 #谷歌SEO</p>
+    </div>
+    <aside class="x-original">
+      <p><a href="https://x.com/ruoshui_ai/status/2135570120420323834" rel="noopener" target="_blank">这篇在 X 上的原帖，欢迎来聊</a></p>
+    </aside>
+    <aside class="service-cta">
+      <p>如果你的新站也卡在谷歌收录，或者 Search Console 里排查不清楚，可以看看 <a href="../../services/">SEO / GEO 服务页</a> 上的新站收录与 SEO / GEO 体检服务。</p>
+    </aside>
+    <section class="related-posts">
+      <h2>相关阅读</h2>
+      <ul>
+        <li><a href="../2026-12-22-google-cloud-blog-xiaxian/">【SEO / GEO 热点拆解：Google Cloud 博客承认 AI 搜索点击变少又被下线，站长接下来该怎么调整】</a></li>
+        <li><a href="../2026-12-22-search-console-deng/">AI 写文章，一分钟就能给我三千字。</a></li>
+        <li><a href="../2026-12-19-guge-ai-sousuo-zhinan/">【谷歌官方 AI 搜索优化指南：GEO 圈里那些「必做」，谷歌说有好几样可以直接忽略】</a></li>
+      </ul>
+    </section>
+    <p class="back-home"><a href="../../">返回首页</a></p>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>癸卯先生的 SEO / GEO 博客 · 作者：<a href="https://x.com/ruoshui_ai" rel="me noopener" target="_blank">癸卯先生的 X 账号</a></p>
+  </div>
+</footer>
+</body>
+</html>
