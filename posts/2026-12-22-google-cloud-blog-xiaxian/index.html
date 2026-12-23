@@ -75,12 +75,18 @@ img { max-width: 100%; height: auto; display: block; }
 
 /* 顶部站名栏 */
 .site-header { background: var(--brand); color: #fff; border-bottom: 4px solid #ffc43d; }
-.site-header .wrap { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; padding-top: 18px; padding-bottom: 18px; }
+.site-header .wrap { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding-top: 18px; padding-bottom: 18px; }
 .site-title { font-size: 1.35rem; font-weight: 700; color: #fff; }
 .site-title:hover { text-decoration: none; color: #ffc43d; }
 .site-tagline { color: #b8c4d8; font-size: 0.95rem; }
+/* 全站导航 */
+.site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin-left: auto; }
+.site-nav a { color: #d7e0ee; font-size: 0.95rem; padding: 6px 2px; }
+.site-nav a:hover, .site-nav a:focus { color: #ffc43d; text-decoration: none; }
+.site-nav a[aria-current="page"] { color: #ffc43d; font-weight: 700; }
 
-main { padding: 32px 0 48px; }
+
+main.wrap { padding: 32px 20px 48px; }
 
 /* 首页介绍 */
 .intro { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px 26px; margin-bottom: 36px; }
@@ -176,6 +182,8 @@ main { padding: 32px 0 48px; }
 
 @media (max-width: 600px) {
   body { font-size: 16px; }
+  .site-nav { width: 100%; margin-left: 0; }
+  .site-nav a { min-height: 44px; padding: 8px 6px; display: inline-flex; align-items: center; }
   .intro { padding: 18px 18px; }
   .intro h1 { font-size: 1.45rem; }
   .article { padding: 22px 18px 28px; border-radius: 10px; }
@@ -190,8 +198,14 @@ main { padding: 32px 0 48px; }
 <body>
 <header class="site-header">
   <div class="wrap">
-    <a class="site-title" href="../../">癸卯先生的 SEO / GEO 博客</a>
+    <a class="site-title" href="/">癸卯先生的 SEO / GEO 博客</a>
     <span class="site-tagline">普通人也能用 AI 创造新机会</span>
+    <nav class="site-nav" aria-label="全站导航">
+      <a href="/">首页</a>
+      <a href="/services/">服务</a>
+      <a href="/about/">关于</a>
+      <a href="https://x.com/ruoshui_ai" rel="me noopener" target="_blank">X 账号</a>
+    </nav>
   </div>
 </header>
 <main class="wrap">
