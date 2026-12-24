@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>不买付费工具，用 Google Search Console 正则筛出 SEO / GEO 长尾词和真实提问句｜癸卯先生的 SEO / GEO 博客</title>
+  <meta name="description" content="不用买 Ahrefs、Semrush，在免费的 Google Search Console 里用 4 条 RE2 正则表达式，筛出已有展示的长尾词和真实提问句，附后台路径与三步落地方案。">
+  <meta name="author" content="癸卯先生">
+  <link rel="canonical" href="https://yu6047641-sketch.github.io/posts/2026-12-24-gsc-zhengze-changweici/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="癸卯先生的 SEO / GEO 博客">
+  <meta property="og:title" content="不买付费工具，用 Google Search Console 正则筛出 SEO / GEO 长尾词和真实提问句｜癸卯先生的 SEO / GEO 博客">
+  <meta property="og:description" content="不用买 Ahrefs、Semrush，在免费的 Google Search Console 里用 4 条 RE2 正则表达式，筛出已有展示的长尾词和真实提问句，附后台路径与三步落地方案。">
+  <meta property="og:url" content="https://yu6047641-sketch.github.io/posts/2026-12-24-gsc-zhengze-changweici/">
+  <meta property="og:image" content="https://yu6047641-sketch.github.io/posts/2026-12-24-gsc-zhengze-changweici/cover.jpg">
+  <meta property="og:image:width" content="2160">
+  <meta property="og:image:height" content="2700">
+  <meta property="article:published_time" content="2026-12-24">
+  <meta property="article:author" content="癸卯先生">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="不买付费工具，用 Google Search Console 正则筛出 SEO / GEO 长尾词和真实提问句｜癸卯先生的 SEO / GEO 博客">
+  <meta name="twitter:description" content="不用买 Ahrefs、Semrush，在免费的 Google Search Console 里用 4 条 RE2 正则表达式，筛出已有展示的长尾词和真实提问句，附后台路径与三步落地方案。">
+  <meta name="twitter:image" content="https://yu6047641-sketch.github.io/posts/2026-12-24-gsc-zhengze-changweici/cover.jpg">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "不买付费工具，用 Google Search Console 正则筛出 SEO / GEO 长尾词和真实提问句｜癸卯先生的 SEO / GEO 博客",
+  "description": "不用买 Ahrefs、Semrush，在免费的 Google Search Console 里用 4 条 RE2 正则表达式，筛出已有展示的长尾词和真实提问句，附后台路径与三步落地方案。",
+  "author": {
+    "@type": "Person",
+    "name": "癸卯先生",
+    "url": "https://x.com/ruoshui_ai"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "癸卯先生",
+    "url": "https://x.com/ruoshui_ai"
+  },
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "inLanguage": "zh-CN",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://yu6047641-sketch.github.io/posts/2026-12-24-gsc-zhengze-changweici/"
+  },
+  "image": "https://yu6047641-sketch.github.io/posts/2026-12-24-gsc-zhengze-changweici/cover.jpg"
+}
+  </script>
+  <style>
+/* 癸卯先生的 SEO / GEO 博客 —— 全站样式 */
+:root {
+  --ink: #1d2433;
+  --muted: #5b6678;
+  --line: #e3e7ee;
+  --bg: #f7f8fb;
+  --card: #ffffff;
+  --brand: #0f1a30;
+  --accent: #b7791f;
+  --link: #1a56b0;
+  --code-bg: #f1f4f9;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", "Source Han Sans SC", sans-serif;
+  font-size: 17px;
+  line-height: 1.85;
+}
+a { color: var(--link); text-decoration: none; }
+a:hover, a:focus { text-decoration: underline; }
+img { max-width: 100%; height: auto; display: block; }
+
+.wrap { width: 100%; max-width: 820px; margin: 0 auto; padding: 0 20px; }
+
+/* 顶部站名栏 */
+.site-header { background: var(--brand); color: #fff; border-bottom: 4px solid #ffc43d; }
+.site-header .wrap { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding-top: 18px; padding-bottom: 18px; }
+.site-title { font-size: 1.35rem; font-weight: 700; color: #fff; }
+.site-title:hover { text-decoration: none; color: #ffc43d; }
+.site-tagline { color: #b8c4d8; font-size: 0.95rem; }
+/* 全站导航 */
+.site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin-left: auto; }
+.site-nav a { color: #d7e0ee; font-size: 0.95rem; padding: 6px 2px; }
+.site-nav a:hover, .site-nav a:focus { color: #ffc43d; text-decoration: none; }
+.site-nav a[aria-current="page"] { color: #ffc43d; font-weight: 700; }
+
+
+main.wrap { padding: 32px 20px 48px; }
+
+/* 首页介绍 */
+.intro { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px 26px; margin-bottom: 36px; }
+.intro h1 { margin: 0 0 6px; font-size: 1.8rem; line-height: 1.4; }
+.intro .tagline { margin: 0 0 14px; color: var(--accent); font-size: 1.15rem; font-weight: 600; }
+.intro p { margin: 0; }
+
+/* 文章列表 */
+.section-title { font-size: 1.3rem; margin: 0 0 16px; padding-left: 12px; border-left: 5px solid #ffc43d; }
+.post-list { list-style: none; margin: 0; padding: 0; }
+.post-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin-bottom: 24px; }
+.post-card .thumb img { width: 100%; aspect-ratio: 5 / 2; object-fit: cover; }
+.post-card .body { padding: 20px 24px 24px; }
+.post-card h3 { margin: 0 0 8px; font-size: 1.35rem; line-height: 1.5; }
+.post-card h3 a { color: var(--ink); }
+.post-card h3 a:hover { color: var(--link); }
+.post-meta { color: var(--muted); font-size: 0.92rem; margin: 0 0 10px; }
+.post-excerpt { margin: 0 0 14px; }
+.read-link { font-weight: 600; }
+
+/* 文章页 */
+.article { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 32px 36px 40px; }
+.breadcrumb { font-size: 0.92rem; color: var(--muted); margin: 0 0 18px; }
+.article h1 { font-size: 2rem; line-height: 1.45; margin: 0 0 12px; }
+.article .post-meta { margin-bottom: 20px; }
+.cover { margin: 0 0 28px; }
+.cover img { width: 100%; border-radius: 10px; }
+.content { font-size: 1.06rem; }
+.content p { margin: 0 0 1.1em; }
+.content h2 { font-size: 1.45rem; line-height: 1.5; margin: 2.2em 0 0.8em; padding-left: 12px; border-left: 5px solid #ffc43d; }
+.content ul, .content ol { padding-left: 1.5em; margin: 0 0 1.1em; }
+.content li { margin: 0.3em 0; }
+.content pre {
+  background: var(--code-bg);
+  border: 1px solid #d9e0ea;
+  border-left: 4px solid #8fa3c1;
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin: 0 0 1.2em;
+  overflow-x: auto;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+.content pre code {
+  font-family: "SFMono-Regular", Menlo, Consolas, "Noto Sans Mono CJK SC", "Microsoft YaHei", monospace;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.content p > code, .content li > code {
+  background: var(--code-bg); padding: 2px 6px; border-radius: 4px; font-size: 0.95em;
+}
+.content hr { border: 0; border-top: 1px solid var(--line); margin: 2.4em 0 1.6em; }
+.content .faq-q strong { color: var(--brand); }
+.sources { font-size: 0.98rem; }
+.sources li a, .content li a, .content p a { word-break: break-all; }
+.x-original {
+  margin-top: 32px; padding: 16px 20px; background: #fff8e6; border: 1px solid #f3dfa4; border-radius: 10px;
+}
+.x-original p { margin: 0; }
+.service-cta {
+  margin-top: 20px; padding: 16px 20px; background: #fff8e6; border: 1px solid #f3dfa4; border-radius: 10px;
+}
+.service-cta p { margin: 0; }
+.back-home { margin-top: 28px; }
+
+/* 相关阅读 */
+.related-posts {
+  margin-top: 36px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+.related-posts h2 {
+  margin: 0 0 12px;
+  padding-left: 12px;
+  border-left: 5px solid #ffc43d;
+  color: var(--ink);
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+.related-posts ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.related-posts li {
+  margin: 0;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.65;
+}
+.related-posts li:last-child { border-bottom: 0; }
+.related-posts a { color: var(--link); }
+
+/* 页脚 */
+.site-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 0.92rem; padding: 22px 0 30px; }
+.site-footer p { margin: 0; }
+
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  .site-nav { width: 100%; margin-left: 0; }
+  .site-nav a { min-height: 44px; padding: 8px 6px; display: inline-flex; align-items: center; }
+  .intro { padding: 18px 18px; }
+  .intro h1 { font-size: 1.45rem; }
+  .article { padding: 22px 18px 28px; border-radius: 10px; }
+  .article h1 { font-size: 1.5rem; }
+  .content h2 { font-size: 1.25rem; }
+  .post-card .body { padding: 16px 18px 20px; }
+}
+.site-footer a, time { white-space: nowrap; }
+
+    </style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="/">癸卯先生的 SEO / GEO 博客</a>
+    <span class="site-tagline">普通人也能用 AI 创造新机会</span>
+    <nav class="site-nav" aria-label="全站导航">
+      <a href="/">首页</a>
+      <a href="/services/">服务</a>
+      <a href="/about/">关于</a>
+      <a href="https://x.com/ruoshui_ai" rel="me noopener" target="_blank">X 账号</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article class="article">
+    <p class="breadcrumb"><a href="../../">首页</a></p>
+    <header>
+      <h1>不买付费工具，用 Google Search Console 正则筛出 SEO / GEO 长尾词和真实提问句</h1>
+      <p class="post-meta">作者：<a href="https://x.com/ruoshui_ai" rel="author me noopener" target="_blank">癸卯先生</a> · 发布日期：<time datetime="2026-12-24">2026 年 12 月 24 日</time></p>
+    </header>
+    <figure class="cover">
+      <img src="cover.jpg" width="2160" height="2700" alt="配图：不买付费工具，用 Google Search Console 正则筛出 SEO / GEO 长尾词和真实提问句">
+    </figure>
+    <div class="content">
+<p>不用花几十上百美元买 Ahrefs、Semrush，免费的 Google Search Console 里改一行正则，就能把已经有人搜到你、带着问题来的长尾词和提问句筛出来。</p>
+<p>【SEO / GEO 实操：不买付费工具，用 GSC 正则筛出长尾词和真实提问句】</p>
+<p>上午聊了 Slop Sans 抓 AI 味，下午聊了 ChatGPT 引用链接单周掉 55%，品牌提及和链接要分开看。晚上往下落到后台实操。</p>
+<p>现在不管是谷歌搜索，还是 ChatGPT、Perplexity 这种 AI 搜索，大家打的字越来越长，越来越像在问一个完整的问题。与其花钱买工具盯大词，不如先打开免费的 GSC，看看别人到底是拿什么问题找到你的。</p>
+<p>后台路径（中文界面）：</p>
+<p>效果 → 搜索结果 → 点「+ 添加过滤条件」→ 选「查询」→ 下拉改成「自定义（正则表达式）」→ 保持「匹配正则表达式」→ 粘贴 → 应用</p>
+<p>英文界面对照：Performance → Search results → + Add filter → Queries → Custom (regex)</p>
+<p>谷歌官方写了三条规则，先记住：</p>
+<p>· 用的是 RE2 语法，(?=...)、(?!...) 这种前后查找和反向引用都不支持，想排除某些词就改选「不匹配正则表达式」</p>
+<p>· 默认是部分匹配，不加 ^ 和 $ 的话，出现在查询哪个位置都能命中</p>
+<p>· 默认不区分大小写，所以 (?i) 加不加都行</p>
+<p>4 条可以直接复制的正则：</p>
+<p>① 英文 4 个词及以上的长尾</p>
+<pre><code>^(\S+\s+){3,}\S+$</code></pre>
+<p>② 8 个字符及以上的查询（中文长句基本都在这）</p>
+<pre><code>^.{8,}$</code></pre>
+<p>这条按字符数算，英文里超过 8 个字符的也会进来，比如 seo tools。查询以中文为主的站够用，中英混着的筛完再扫一眼。</p>
+<p>③ 英文提问句 + 比较、价格这类带意向的词</p>
+<pre><code>^(how|what|why|when|where|who|which|can|does|is|are|should)\b|\b(best|vs|versus|review|reviews|pricing|price|alternative|alternatives|compare)\b</code></pre>
+<p>前面一组卡开头的提问词，后面一组找出现在任何位置的 best、vs、pricing。加了 \b 是按单词卡边界，showcase、island 这种不会被误抓进来。</p>
+<p>④ 中文提问和购买意向词</p>
+<pre><code>怎么|如何|怎样|推荐|对比|哪个好|哪家好|多少钱|价格|值得买|吗|教程|踩坑</code></pre>
+<p>复制的时候注意竖线两边别留空格，空格在正则里也算一个要匹配的字符。</p>
+<p>筛出来之后怎么用，我建议三步：</p>
+<p>1. 把展示次数、点击次数、点击率都打开，按展示从高到低看。展示不少、点击很低的，先去改对应页面的标题和开头，这是最快能见效的一批。</p>
+<p>2. 把这些真实提问直接拿来做文章的 H2 小标题，第一段先把答案说清楚。谷歌能对上这个问题，ChatGPT、Perplexity 摘答案的时候也更容易摘到你。</p>
+<p>3. 别指望它给你全网的词。GSC 只显示你的网站已经有展示的查询，很少人搜的还会被隐藏，表格最多显示 1000 行。筛出来是空的，不一定是没人搜，也可能是数据还没攒起来。</p>
+<p>我自己的博客 <a href="https://yu6047641-sketch.github.io/">https://yu6047641-sketch.github.io/</a> 今天看了下 sitemap，一共 47 个网址：首页、关于页、服务页，加 44 篇文章。首页 12 月 19 日收录了，内页还在排队，后台现在还没跑出什么查询词。这套筛法我先存好，等展示一起来就能直接用。已经有展示的站，今晚就能打开试一下。</p>
+<p>你们平时找长尾词，是直接翻 GSC，还是买了 Ahrefs、Semrush 这类付费工具？</p>
+<p>#SEO #GEO #AI搜索 #谷歌SEO</p>
+    </div>
+    <aside class="x-original">
+      <p><a href="https://x.com/ruoshui_ai/status/2136074461073768457" rel="noopener" target="_blank">这篇在 X 上的原帖，欢迎来聊</a></p>
+    </aside>
+    <aside class="service-cta">
+      <p>如果你的新站也卡在谷歌收录，或者 Search Console 里排查不清楚，可以看看 <a href="../../services/">SEO / GEO 服务页</a> 上的新站收录与 SEO / GEO 体检服务。</p>
+    </aside>
+    <section class="related-posts">
+      <h2>相关阅读</h2>
+      <ul>
+        <li><a href="../2026-12-24-chatgpt-yinyong-diao/">ChatGPT 引用链接单周掉 55%，小站做 SEO / GEO 别被一个数字吓到乱改内容</a></li>
+        <li><a href="../2026-12-24-slop-sans-ai-wei/">连字体 Slop Sans 都开始抓「AI 味」了，小站写什么才能被谷歌 SEO 和 AI 搜索认账？</a></li>
+        <li><a href="../2026-12-23-search-console-mcp/">谷歌 Search Console MCP 被扒出来了：用 AI 看 SEO / GEO 数据前必须弄清的 5 件事</a></li>
+      </ul>
+    </section>
+    <p class="back-home"><a href="../../">返回首页</a></p>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>癸卯先生的 SEO / GEO 博客 · 作者：<a href="https://x.com/ruoshui_ai" rel="me noopener" target="_blank">癸卯先生的 X 账号</a></p>
+  </div>
+</footer>
+</body>
+</html>
