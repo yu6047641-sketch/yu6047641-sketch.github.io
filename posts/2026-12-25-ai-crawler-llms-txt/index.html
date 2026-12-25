@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 爬虫来过、llms.txt 被抓过，都不等于有人进站：小站做 SEO / GEO 先对这三样｜癸卯先生的 SEO / GEO 博客</title>
+  <meta name="description" content="结合三组公开日志与 362 个网站统计数据，拆解 SEO / GEO 常见误区：AI 爬虫频次和 llms.txt 抓取不等于真人点击，从零做站建议按谷歌收录、真实点击、爬虫日志顺序核对。">
+  <meta name="author" content="癸卯先生">
+  <link rel="canonical" href="https://yu6047641-sketch.github.io/posts/2026-12-25-ai-crawler-llms-txt/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="癸卯先生的 SEO / GEO 博客">
+  <meta property="og:title" content="AI 爬虫来过、llms.txt 被抓过，都不等于有人进站：小站做 SEO / GEO 先对这三样｜癸卯先生的 SEO / GEO 博客">
+  <meta property="og:description" content="结合三组公开日志与 362 个网站统计数据，拆解 SEO / GEO 常见误区：AI 爬虫频次和 llms.txt 抓取不等于真人点击，从零做站建议按谷歌收录、真实点击、爬虫日志顺序核对。">
+  <meta property="og:url" content="https://yu6047641-sketch.github.io/posts/2026-12-25-ai-crawler-llms-txt/">
+  <meta property="og:image" content="https://yu6047641-sketch.github.io/posts/2026-12-25-ai-crawler-llms-txt/cover.jpg">
+  <meta property="og:image:width" content="960">
+  <meta property="og:image:height" content="1200">
+  <meta property="article:published_time" content="2026-12-25">
+  <meta property="article:author" content="癸卯先生">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI 爬虫来过、llms.txt 被抓过，都不等于有人进站：小站做 SEO / GEO 先对这三样｜癸卯先生的 SEO / GEO 博客">
+  <meta name="twitter:description" content="结合三组公开日志与 362 个网站统计数据，拆解 SEO / GEO 常见误区：AI 爬虫频次和 llms.txt 抓取不等于真人点击，从零做站建议按谷歌收录、真实点击、爬虫日志顺序核对。">
+  <meta name="twitter:image" content="https://yu6047641-sketch.github.io/posts/2026-12-25-ai-crawler-llms-txt/cover.jpg">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "AI 爬虫来过、llms.txt 被抓过，都不等于有人进站：小站做 SEO / GEO 先对这三样｜癸卯先生的 SEO / GEO 博客",
+  "description": "结合三组公开日志与 362 个网站统计数据，拆解 SEO / GEO 常见误区：AI 爬虫频次和 llms.txt 抓取不等于真人点击，从零做站建议按谷歌收录、真实点击、爬虫日志顺序核对。",
+  "author": {
+    "@type": "Person",
+    "name": "癸卯先生",
+    "url": "https://x.com/ruoshui_ai"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "癸卯先生",
+    "url": "https://x.com/ruoshui_ai"
+  },
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "inLanguage": "zh-CN",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://yu6047641-sketch.github.io/posts/2026-12-25-ai-crawler-llms-txt/"
+  },
+  "image": "https://yu6047641-sketch.github.io/posts/2026-12-25-ai-crawler-llms-txt/cover.jpg"
+}
+  </script>
+  <style>
+/* 癸卯先生的 SEO / GEO 博客 —— 全站样式 */
+:root {
+  --ink: #1d2433;
+  --muted: #5b6678;
+  --line: #e3e7ee;
+  --bg: #f7f8fb;
+  --card: #ffffff;
+  --brand: #0f1a30;
+  --accent: #b7791f;
+  --link: #1a56b0;
+  --code-bg: #f1f4f9;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", "Source Han Sans SC", sans-serif;
+  font-size: 17px;
+  line-height: 1.85;
+}
+a { color: var(--link); text-decoration: none; }
+a:hover, a:focus { text-decoration: underline; }
+img { max-width: 100%; height: auto; display: block; }
+
+.wrap { width: 100%; max-width: 820px; margin: 0 auto; padding: 0 20px; }
+
+/* 顶部站名栏 */
+.site-header { background: var(--brand); color: #fff; border-bottom: 4px solid #ffc43d; }
+.site-header .wrap { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding-top: 18px; padding-bottom: 18px; }
+.site-title { font-size: 1.35rem; font-weight: 700; color: #fff; }
+.site-title:hover { text-decoration: none; color: #ffc43d; }
+.site-tagline { color: #b8c4d8; font-size: 0.95rem; }
+/* 全站导航 */
+.site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin-left: auto; }
+.site-nav a { color: #d7e0ee; font-size: 0.95rem; padding: 6px 2px; }
+.site-nav a:hover, .site-nav a:focus { color: #ffc43d; text-decoration: none; }
+.site-nav a[aria-current="page"] { color: #ffc43d; font-weight: 700; }
+
+
+main.wrap { padding: 32px 20px 48px; }
+
+/* 首页介绍 */
+.intro { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px 26px; margin-bottom: 36px; }
+.intro h1 { margin: 0 0 6px; font-size: 1.8rem; line-height: 1.4; }
+.intro .tagline { margin: 0 0 14px; color: var(--accent); font-size: 1.15rem; font-weight: 600; }
+.intro p { margin: 0; }
+
+/* 文章列表 */
+.section-title { font-size: 1.3rem; margin: 0 0 16px; padding-left: 12px; border-left: 5px solid #ffc43d; }
+.post-list { list-style: none; margin: 0; padding: 0; }
+.post-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin-bottom: 24px; }
+.post-card .thumb img { width: 100%; aspect-ratio: 5 / 2; object-fit: cover; }
+.post-card .body { padding: 20px 24px 24px; }
+.post-card h3 { margin: 0 0 8px; font-size: 1.35rem; line-height: 1.5; }
+.post-card h3 a { color: var(--ink); }
+.post-card h3 a:hover { color: var(--link); }
+.post-meta { color: var(--muted); font-size: 0.92rem; margin: 0 0 10px; }
+.post-excerpt { margin: 0 0 14px; }
+.read-link { font-weight: 600; }
+
+/* 文章页 */
+.article { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 32px 36px 40px; }
+.breadcrumb { font-size: 0.92rem; color: var(--muted); margin: 0 0 18px; }
+.article h1 { font-size: 2rem; line-height: 1.45; margin: 0 0 12px; }
+.article .post-meta { margin-bottom: 20px; }
+.cover { margin: 0 0 28px; }
+.cover img { width: 100%; border-radius: 10px; }
+.content { font-size: 1.06rem; }
+.content p { margin: 0 0 1.1em; }
+.content h2 { font-size: 1.45rem; line-height: 1.5; margin: 2.2em 0 0.8em; padding-left: 12px; border-left: 5px solid #ffc43d; }
+.content ul, .content ol { padding-left: 1.5em; margin: 0 0 1.1em; }
+.content li { margin: 0.3em 0; }
+.content pre {
+  background: var(--code-bg);
+  border: 1px solid #d9e0ea;
+  border-left: 4px solid #8fa3c1;
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin: 0 0 1.2em;
+  overflow-x: auto;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+.content pre code {
+  font-family: "SFMono-Regular", Menlo, Consolas, "Noto Sans Mono CJK SC", "Microsoft YaHei", monospace;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.content p > code, .content li > code {
+  background: var(--code-bg); padding: 2px 6px; border-radius: 4px; font-size: 0.95em;
+}
+.content hr { border: 0; border-top: 1px solid var(--line); margin: 2.4em 0 1.6em; }
+.content .faq-q strong { color: var(--brand); }
+.sources { font-size: 0.98rem; }
+.sources li a, .content li a, .content p a { word-break: break-all; }
+.x-original {
+  margin-top: 32px; padding: 16px 20px; background: #fff8e6; border: 1px solid #f3dfa4; border-radius: 10px;
+}
+.x-original p { margin: 0; }
+.service-cta {
+  margin-top: 20px; padding: 16px 20px; background: #fff8e6; border: 1px solid #f3dfa4; border-radius: 10px;
+}
+.service-cta p { margin: 0; }
+.back-home { margin-top: 28px; }
+
+/* 相关阅读 */
+.related-posts {
+  margin-top: 36px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+.related-posts h2 {
+  margin: 0 0 12px;
+  padding-left: 12px;
+  border-left: 5px solid #ffc43d;
+  color: var(--ink);
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+.related-posts ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.related-posts li {
+  margin: 0;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.65;
+}
+.related-posts li:last-child { border-bottom: 0; }
+.related-posts a { color: var(--link); }
+
+/* 页脚 */
+.site-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 0.92rem; padding: 22px 0 30px; }
+.site-footer p { margin: 0; }
+
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  .site-nav { width: 100%; margin-left: 0; }
+  .site-nav a { min-height: 44px; padding: 8px 6px; display: inline-flex; align-items: center; }
+  .intro { padding: 18px 18px; }
+  .intro h1 { font-size: 1.45rem; }
+  .article { padding: 22px 18px 28px; border-radius: 10px; }
+  .article h1 { font-size: 1.5rem; }
+  .content h2 { font-size: 1.25rem; }
+  .post-card .body { padding: 16px 18px 20px; }
+}
+.site-footer a, time { white-space: nowrap; }
+
+    </style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="/">癸卯先生的 SEO / GEO 博客</a>
+    <span class="site-tagline">普通人也能用 AI 创造新机会</span>
+    <nav class="site-nav" aria-label="全站导航">
+      <a href="/">首页</a>
+      <a href="/services/">服务</a>
+      <a href="/about/">关于</a>
+      <a href="https://x.com/ruoshui_ai" rel="me noopener" target="_blank">X 账号</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article class="article">
+    <p class="breadcrumb"><a href="../../">首页</a></p>
+    <header>
+      <h1>AI 爬虫来过、llms.txt 被抓过，都不等于有人进站：小站做 SEO / GEO 先对这三样</h1>
+      <p class="post-meta">作者：<a href="https://x.com/ruoshui_ai" rel="author me noopener" target="_blank">癸卯先生</a> · 发布日期：<time datetime="2026-12-25">2026 年 12 月 25 日</time></p>
+    </header>
+    <figure class="cover">
+      <img src="cover.jpg" width="960" height="1200" alt="配图：AI 爬虫来过、llms.txt 被抓过，都不等于有人进站：小站做 SEO / GEO 先对这三样">
+    </figure>
+    <div class="content">
+<p>AI 爬虫来了 118 次，llms.txt 被抓了 92 次，可从 AI 那边点进来的真人是 0。</p>
+<p>看着挺热闹，其实 AI 那边一个真人都没带进来。</p>
+<p>【SEO / GEO 避坑：AI 爬虫来过、llms.txt 被抓过，都不等于有人进站】</p>
+<p>早上那条「来认识一下」，我交了自己的进度：sitemap 一共 50 个网址，首页 12 月 19 日收录了，内页还在排队。中午我又打开 Search Console 看了一眼，关于页、服务页，加上抽查的两篇文章，还是「Google 无法识别此网址」。sitemap 昨晚 21:24 重新交的，现在还显示待处理。</p>
+<p>就在这个节骨眼上，这两天圈里好几组数据都在说同一件事：做 SEO 和 GEO，别被看着很忙的数字骗了。</p>
+<p>先看三条公开记录。</p>
+<p>第一条，Grant 今天早上贴了 12 月 24 日的服务器日志。AI 爬虫来了 118 次，其中训练用的 103 次、搜索用的 15 次；/llms.txt 被抓了 92 次，排到全站被请求最多的第 4 位。可同一天，AI 带来的真人访问是 0，自然搜索来了 9 次。爬虫来得勤，不代表有人会点进来。</p>
+<p>第二条，另一位站长 umxrgg 翻了自己 63 天的日志。核实过的爬虫请求一共 2,456 次，没有一次是来拿 llms.txt 的。ClaudeBot 倒是要了 615 次 robots.txt，说明它知道怎么找这类文件，只是没去拿 llms.txt。同样是看日志，两个站看到的结果完全相反。所以别拿别人站上 llms.txt 被抓了多少次，来决定自己要不要做这个文件。我自己的博客现在也没有 llms.txt，打开是 404，robots.txt 是允许抓取的。内页都还没被谷歌认，这时候去纠结这个文件，对我没什么用。</p>
+<p>第三条，Marc Lou 12 月 24 日发了 DataFast 上 362 个网站的统计，这些站今年一共 23.8 亿次页面浏览。ChatGPT 带来约 800 万次浏览、约 82.1 万美元收入；Claude 带来约 29.7 万次浏览、约 5.4 万美元。ChatGPT 的流量大约是 Claude 的 27 倍，可按每 1000 次浏览算，Claude 带来的钱反而多了约 80%。流量大，不等于来的人更值钱。</p>
+<p>还有一件跟后台有关的。谷歌 12 月 1 日在 Search Central 博客写了，Search Console 的生成式 AI 效果报告从那天起加上了点击和平均点击率，以前这类报告主要看曝光。AI 回答里露过脸，和真有人点进来，现在可以分开看了。</p>
+<p>回到我自己。博客 12 月 9 日到 23 日，Search Console 里的点击和曝光都还是 0。这个阶段要是天天盯 AI 提及、爬虫次数，只会越看越焦虑。</p>
+<p>如果你也是从零做站，我建议按这个顺序对三样东西：</p>
+<p>1. 先看谷歌收录。打开 Search Console 的网址检查，看页面是「已编入索引」，还是「无法识别此网址」。还没被收录，就先别把精力放到 AI 提及上，页面谷歌都还没认，后面的引用没有落点。</p>
+<p>2. 再看真实点击。效果报告里把点击、曝光、点击率都打开。有曝光没点击，和根本没被收录，是两回事。生成式 AI 那份报告如果已经能看到点击，就看点击，别只看露脸次数。</p>
+<p>3. 最后才看爬虫。有服务器日志的，翻一下 AI 爬虫来了几次、拿的是哪些页面、返回的是不是正常状态。没有日志也没关系，这一步可以往后放。爬虫来过，只说明它找到了你；有没有人从 AI 点进来，要另外看。</p>
+<p>早上评论区我在问大家卡在哪一步。中午想接着问一句：</p>
+<p>你判断 GEO 有没有效果，现在看的是爬虫次数、AI 里被提到，还是 Search Console 里的真实点击？</p>
+<p>博客在这，进度我会继续照实记：</p>
+<p><a href="https://yu6047641-sketch.github.io/">https://yu6047641-sketch.github.io/</a></p>
+<p>#SEO #GEO #AI搜索 #独立站</p>
+    </div>
+    <aside class="x-original">
+      <p><a href="https://x.com/ruoshui_ai/status/2136327950647820762" rel="noopener" target="_blank">这篇在 X 上的原帖，欢迎来聊</a></p>
+    </aside>
+    <aside class="service-cta">
+      <p>如果你的新站也卡在谷歌收录，或者 Search Console 里排查不清楚，可以看看 <a href="../../services/">SEO / GEO 服务页</a> 上的新站收录与 SEO / GEO 体检服务。</p>
+    </aside>
+    <section class="related-posts">
+      <h2>相关阅读</h2>
+      <ul>
+        <li><a href="../2026-12-25-google-70-tips-seo-geo/">谷歌 70 条 2026 技巧透露的 SEO / GEO 信号：别只围着短词写，要把条件写清楚</a></li>
+        <li><a href="../2026-12-25-new-site-progress-check/">2026 年最后一周从零做站实录：新站 SEO / GEO 收录排队期的三条实在体感</a></li>
+        <li><a href="../2026-12-24-chatgpt-yinyong-diao/">ChatGPT 引用链接单周掉 55%，小站做 SEO / GEO 别被一个数字吓到乱改内容</a></li>
+      </ul>
+    </section>
+    <p class="back-home"><a href="../../">返回首页</a></p>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>癸卯先生的 SEO / GEO 博客 · 作者：<a href="https://x.com/ruoshui_ai" rel="me noopener" target="_blank">癸卯先生的 X 账号</a></p>
+  </div>
+</footer>
+</body>
+</html>
