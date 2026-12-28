@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>新站谷歌不收录、显示「Google 无法识别此网址」怎么办？从 0 曝光到首条展现的实操排查指南｜癸卯先生的 SEO / GEO 博客</title>
+  <meta name="description" content="新站上线后谷歌不收录、Search Console 显示「Google 无法识别此网址」或站点地图长期显示待处理怎么办？结合本博客 12 月 9 日至 28 日的真实 Search Console 实测记录，一步步拆解技术自检、页面与内链优化以及新站破零的排查顺序。">
+  <meta name="author" content="癸卯先生">
+  <link rel="canonical" href="https://yu6047641-sketch.github.io/posts/2026-12-28-xinzhan-guge-bushoulu-paicha-zhinan/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="癸卯先生的 SEO / GEO 博客">
+  <meta property="og:title" content="新站谷歌不收录、显示「Google 无法识别此网址」怎么办？从 0 曝光到首条展现的实操排查指南｜癸卯先生的 SEO / GEO 博客">
+  <meta property="og:description" content="新站上线后谷歌不收录、Search Console 显示「Google 无法识别此网址」或站点地图长期显示待处理怎么办？结合本博客 12 月 9 日至 28 日的真实 Search Console 实测记录，一步步拆解技术自检、页面与内链优化以及新站破零的排查顺序。">
+  <meta property="og:url" content="https://yu6047641-sketch.github.io/posts/2026-12-28-xinzhan-guge-bushoulu-paicha-zhinan/">
+  <meta property="article:published_time" content="2026-12-28">
+  <meta property="article:author" content="癸卯先生">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="新站谷歌不收录、显示「Google 无法识别此网址」怎么办？从 0 曝光到首条展现的实操排查指南｜癸卯先生的 SEO / GEO 博客">
+  <meta name="twitter:description" content="新站上线后谷歌不收录、Search Console 显示「Google 无法识别此网址」或站点地图长期显示待处理怎么办？结合本博客 12 月 9 日至 28 日的真实 Search Console 实测记录，一步步拆解技术自检、页面与内链优化以及新站破零的排查顺序。">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "新站谷歌不收录、显示「Google 无法识别此网址」怎么办？从 0 曝光到首条展现的实操排查指南",
+  "description": "新站上线后谷歌不收录、Search Console 显示「Google 无法识别此网址」或站点地图长期显示待处理怎么办？结合本博客 12 月 9 日至 28 日的真实 Search Console 实测记录，一步步拆解技术自检、页面与内链优化以及新站破零的排查顺序。",
+  "author": {
+    "@type": "Person",
+    "@id": "https://yu6047641-sketch.github.io/#person",
+    "name": "癸卯先生",
+    "url": "https://yu6047641-sketch.github.io/",
+    "sameAs": ["https://x.com/ruoshui_ai"]
+  },
+  "publisher": {
+    "@type": "Person",
+    "@id": "https://yu6047641-sketch.github.io/#person",
+    "name": "癸卯先生",
+    "url": "https://yu6047641-sketch.github.io/",
+    "sameAs": ["https://x.com/ruoshui_ai"]
+  },
+  "datePublished": "2026-12-28",
+  "dateModified": "2026-12-28",
+  "inLanguage": "zh-CN",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://yu6047641-sketch.github.io/posts/2026-12-28-xinzhan-guge-bushoulu-paicha-zhinan/"
+  }
+}
+  </script>
+  <style>
+/* 癸卯先生的 SEO / GEO 博客 —— 全站样式 */
+:root {
+  --ink: #1d2433;
+  --muted: #5b6678;
+  --line: #e3e7ee;
+  --bg: #f7f8fb;
+  --card: #ffffff;
+  --brand: #0f1a30;
+  --accent: #b7791f;
+  --link: #1a56b0;
+  --code-bg: #f1f4f9;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", "Source Han Sans SC", sans-serif;
+  font-size: 17px;
+  line-height: 1.85;
+}
+a { color: var(--link); text-decoration: none; }
+a:hover, a:focus { text-decoration: underline; }
+img { max-width: 100%; height: auto; display: block; }
+
+.wrap { width: 100%; max-width: 820px; margin: 0 auto; padding: 0 20px; }
+
+/* 顶部站名栏 */
+.site-header { background: var(--brand); color: #fff; border-bottom: 4px solid #ffc43d; }
+.site-header .wrap { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding-top: 18px; padding-bottom: 18px; }
+.site-title { font-size: 1.35rem; font-weight: 700; color: #fff; }
+.site-title:hover { text-decoration: none; color: #ffc43d; }
+.site-tagline { color: #b8c4d8; font-size: 0.95rem; }
+/* 全站导航 */
+.site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin-left: auto; }
+.site-nav a { color: #d7e0ee; font-size: 0.95rem; padding: 6px 2px; }
+.site-nav a:hover, .site-nav a:focus { color: #ffc43d; text-decoration: none; }
+.site-nav a[aria-current="page"] { color: #ffc43d; font-weight: 700; }
+
+
+main.wrap { padding: 32px 20px 48px; }
+
+/* 首页介绍 */
+.intro { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px 26px; margin-bottom: 36px; }
+.intro h1 { margin: 0 0 6px; font-size: 1.8rem; line-height: 1.4; }
+.intro .tagline { margin: 0 0 14px; color: var(--accent); font-size: 1.15rem; font-weight: 600; }
+.intro p { margin: 0; }
+
+/* 文章列表 */
+.section-title { font-size: 1.3rem; margin: 0 0 16px; padding-left: 12px; border-left: 5px solid #ffc43d; }
+.post-list { list-style: none; margin: 0; padding: 0; }
+.post-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin-bottom: 24px; }
+.post-card .thumb img { width: 100%; aspect-ratio: 5 / 2; object-fit: cover; }
+.post-card .body { padding: 20px 24px 24px; }
+.post-card h3 { margin: 0 0 8px; font-size: 1.35rem; line-height: 1.5; }
+.post-card h3 a { color: var(--ink); }
+.post-card h3 a:hover { color: var(--link); }
+.post-meta { color: var(--muted); font-size: 0.92rem; margin: 0 0 10px; }
+.post-excerpt { margin: 0 0 14px; }
+.read-link { font-weight: 600; }
+
+/* 文章页 */
+.article { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 32px 36px 40px; }
+.breadcrumb { font-size: 0.92rem; color: var(--muted); margin: 0 0 18px; }
+.article h1 { font-size: 2rem; line-height: 1.45; margin: 0 0 12px; }
+.article .post-meta { margin-bottom: 20px; }
+.cover { margin: 0 0 28px; }
+.cover img { width: 100%; border-radius: 10px; }
+.content { font-size: 1.06rem; }
+.content p { margin: 0 0 1.1em; }
+.content h2 { font-size: 1.45rem; line-height: 1.5; margin: 2.2em 0 0.8em; padding-left: 12px; border-left: 5px solid #ffc43d; }
+.content ul, .content ol { padding-left: 1.5em; margin: 0 0 1.1em; }
+.content li { margin: 0.3em 0; }
+.content pre {
+  background: var(--code-bg);
+  border: 1px solid #d9e0ea;
+  border-left: 4px solid #8fa3c1;
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin: 0 0 1.2em;
+  overflow-x: auto;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+.content pre code {
+  font-family: "SFMono-Regular", Menlo, Consolas, "Noto Sans Mono CJK SC", "Microsoft YaHei", monospace;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.content p > code, .content li > code {
+  background: var(--code-bg); padding: 2px 6px; border-radius: 4px; font-size: 0.95em;
+}
+.content hr { border: 0; border-top: 1px solid var(--line); margin: 2.4em 0 1.6em; }
+.content .faq-q strong { color: var(--brand); }
+.sources { font-size: 0.98rem; }
+.sources li a, .content li a, .content p a { word-break: break-all; }
+.x-original {
+  margin-top: 32px; padding: 16px 20px; background: #fff8e6; border: 1px solid #f3dfa4; border-radius: 10px;
+}
+.x-original p { margin: 0; }
+.service-cta {
+  margin-top: 20px; padding: 16px 20px; background: #fff8e6; border: 1px solid #f3dfa4; border-radius: 10px;
+}
+.service-cta p { margin: 0; }
+.back-home { margin-top: 28px; }
+
+/* 相关阅读 */
+.related-posts {
+  margin-top: 36px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+.related-posts h2 {
+  margin: 0 0 12px;
+  padding-left: 12px;
+  border-left: 5px solid #ffc43d;
+  color: var(--ink);
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+.related-posts ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.related-posts li {
+  margin: 0;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.65;
+}
+.related-posts li:last-child { border-bottom: 0; }
+.related-posts a { color: var(--link); }
+
+/* 页脚 */
+.site-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 0.92rem; padding: 22px 0 30px; }
+.site-footer p { margin: 0; }
+
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  .site-nav { width: 100%; margin-left: 0; }
+  .site-nav a { min-height: 44px; padding: 8px 6px; display: inline-flex; align-items: center; }
+  .intro { padding: 18px 18px; }
+  .intro h1 { font-size: 1.45rem; }
+  .article { padding: 22px 18px 28px; border-radius: 10px; }
+  .article h1 { font-size: 1.5rem; }
+  .content h2 { font-size: 1.25rem; }
+  .post-card .body { padding: 16px 18px 20px; }
+}
+.site-footer a, time { white-space: nowrap; }
+
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="/">癸卯先生的 SEO / GEO 博客</a>
+    <span class="site-tagline">普通人也能用 AI 创造新机会</span>
+    <nav class="site-nav" aria-label="全站导航">
+      <a href="/">首页</a>
+      <a href="/services/">服务</a>
+      <a href="/about/">关于</a>
+      <a href="https://x.com/ruoshui_ai" rel="me noopener" target="_blank">X 账号</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article class="article">
+    <p class="breadcrumb"><a href="../../">首页</a></p>
+    <header>
+      <h1>新站谷歌不收录、显示「Google 无法识别此网址」怎么办？从 0 曝光到首条展现的实操排查指南</h1>
+      <p class="post-meta">作者：<a href="https://x.com/ruoshui_ai" rel="author me noopener" target="_blank">癸卯先生</a> · 发布日期：<time datetime="2026-12-28">2026 年 12 月 28 日</time></p>
+    </header>
+    <div class="content">
+<p>新站刚上线，最容易把人搞慌的，不是没流量，而是打开 Google Search Console 的网址检查，一条条内页都写着「Google 无法识别此网址」。站点地图交了，状态还停在待处理。曝光是 0，点击也是 0。这时候网上最常见的建议，要么是「再等等」，要么是截一张三天破万的图，让你觉得自己站已经废了。</p>
+<p>我把这篇写成能对着做的排查单。先把这句状态到底是什么意思讲清楚，再把我自己这个博客从 12 月 10 日上线，到 12 月 28 日才跑出第一条谷歌搜索展现的真实时间线摊开。后面按顺序做四步：先排技术硬伤，再打通内链，再控制内容规模，最后定前 30 天该盯什么。数字都按本站 Search Console 实测来写，不拔高，也不拿别人的截图吓自己。</p>
+
+<h2>先分清：新站「Google 无法识别此网址」到底是什么意思</h2>
+<p>很多人一看到「Google 无法识别此网址」，第一反应是：完了，被惩罚了，或者 robots 把整站封了。这两种情况确实存在，但新站上更常见的，其实是另一回事：谷歌还没把这条 URL 放进它的抓取队列，或者已经看到了，但还没处理完。它说明这条网址目前还不在谷歌已经处理过的那批页面里，并不自动等于网站被判死刑。</p>
+<p>要分清三句后台里最容易混在一起的话。</p>
+<p>第一句是「Google 无法识别此网址」。意思是：你拿这条 URL 去网址检查，谷歌这边还没有把它当成一条已经处理过的页面。新域名、权重还低、内链弱、站点地图还在排队，都容易先看到这句。它更像「还没轮到」，不是「已经判了」。</p>
+<p>第二句是「已发现但尚未编入索引」。意思是：谷歌已经知道这条 URL 存在，可能是从站点地图、从别的链接，或者从之前的抓取线索里发现的，但还没真正去抓，或者抓取还没排上。页面本身未必有硬伤，只是还在排队。</p>
+<p>第三句是「已抓取但未编入索引」。意思是：谷歌已经把页面抓下来了，看过内容，但暂时没有放进索引。这时候才更该回头看页面质量、重复内容、规范网址是不是指乱了、页面是不是太空。它和「无法识别」不是同一层问题。</p>
+<p>判断标准可以记成三步。先看网址检查给出的原话，别自己脑补。再看站点地图是不是还在待处理、有没有错误和警告。最后才决定要不要改页面。新站前两周，内页停在「无法识别」，首页却已经「已提交，且已编入索引」，这种组合很常见。它说明谷歌已经碰到你的站，只是还没把内页消化完。先别急着删页、改 URL、买外链。</p>
+<p>还有一个容易踩的坑：把「无法识别」和「未编入索引」混着搜教程。教程里讲的如果是「已抓取但未编入索引」，处理重点是内容质量和规范标签；你这边如果还停在「无法识别」，先该查的是能不能被抓到、站点地图有没有把链接交上去、内链能不能把爬虫带到内页。层没分清，后面每一步都会做错。</p>
+
+<h2>我这个新站的真实时间线：连挂 17 天 0 曝光之后发生了什么</h2>
+<p>下面这段，是本博客自己的实测，不是转述别人的案例。站点是 <a href="https://yu6047641-sketch.github.io/">https://yu6047641-sketch.github.io/</a>，放在 GitHub Pages 上。</p>
+<p>2026 年 12 月 10 日，博客上线。当天我验证了 Google Search Console，并提交了 sitemap.xml。上线当天能做的，就是把站交出去，确认谷歌至少知道有这么一个地方。交完不等于马上有收录，更不等于马上有曝光。</p>
+<p>接下来几天，后台最常见的画面，就是内页一条条「Google 无法识别此网址」。站点地图交了，页面也能打开，但网址检查还不认这些内页。这种状态最磨人，因为它既不像报错，也不像成功，只是一直停在中间。</p>
+<p>真正出现变化，是 2026 年 12 月 19 日 20:02（北京时间）。谷歌首次抓取并收录了首页，状态变成「已提交，且已编入索引」。这一下很关键，因为它说明站点已经被谷歌处理过。但同一天再去查内页，内页依然全部处于「Google 无法识别此网址」。首页亮了，内页还是黑的。很多人会在这一步误以为「站已经收录了，接下来就会自动有流量」。我这边的实测不是这样。</p>
+<p>从 2026 年 12 月 9 日统计周期起，连续 17 天，一直到 12 月 25 日，Search Console 里的曝光和点击一直都是 0。注意，这里说的是曝光和点击，不是「首页有没有被收录」。首页 12 月 19 日已经被收录了，可搜索结果里还是没有跑出展现。收录和曝光是两件事。首页进了索引，只说明谷歌确认这个站活着；有没有人在搜索结果里看到你，要另看效果报告。</p>
+<p>直到 2026 年 12 月 26 日，首页才跑出第一条谷歌搜索展现。平均排名第 5 位，点击仍为 0。有展现、没点击，也正常。新站刚露头，排名数字还很薄，不能把「第 5 位」理解成已经站稳，更不能把「有展现」理解成已经有人进站。</p>
+<p>截至 2026 年 12 月 28 日，站点地图里有 57 个网址。这份站点地图是 12 月 27 日 21:26 提交的，0 错误、0 警告，状态仍为待处理。与此同时，/about/、/services/ 和最近几篇新文章，在网址检查里仍显示「Google 无法识别此网址」。也就是说：站点地图能交、能做到 0 错误 0 警告，并不等于谷歌已经把里面每一条都处理完；首页有了第一条展现，也不等于关于页、服务页和新文章已经能被识别。</p>
+<p>我把这段时间线写出来，是想给同样卡在 0 曝光的站长一个真实参照。别拿「三天破万流量」的截图焦虑自己。别人的站、别人的词、别人的外链基础，和你这个刚上线的新站不是同一场比赛。你现在更该问的是：技术硬伤排了没有，内页是不是孤岛，内容是不是在回答真实搜索词，前 30 天有没有乱改 URL。</p>
+
+<h2>第一步：先花 10 分钟排除真正的技术硬伤</h2>
+<p>在补内容、补内链之前，先花大约 10 分钟，把真正会挡住抓取的硬伤排掉。这 5 项按顺序查，查完一项再查下一项，别一上来就改版。</p>
+<p>第一项，看 HTTP 状态码是不是 200。用浏览器打开首页、关于页、服务页和几篇核心文章，或者用命令看响应头。页面要能直接打开，返回 200。如果返回 404、5xx，或者在 http 和 https、带不带 www、带不带结尾斜杠之间反复重定向，谷歌就很难把这条 URL 当成稳定页面。新站尤其要避免「今天这个地址，明天那个地址」。</p>
+<p>第二项，看 robots.txt 有没有误封整站或屏蔽重要目录。打开站点根目录下的 robots.txt，确认没有把整站 Disallow 掉，也没有把 /posts/、文章目录或核心页面挡在外面。有的模板或插件会在上线时留下测试用的禁止抓取规则，页面自己能打开，爬虫却被挡在门外。这一项改错了，后面所有提交都白做。</p>
+<p>第三项，看页面 head 里有没有不小心留着 noindex。有的页面在测试阶段加了 noindex，上线后忘了删。网址检查如果提示页面被 noindex 挡住，先把这个标签拿掉，再谈收录。没有 noindex，再去看别的。</p>
+<p>第四项，看 canonical 标签是不是指对了自身规范网址。每篇要被收录的页面，canonical 应指向它自己的规范地址，而不是指回首页，也不是指向一个已经改过、打不开的旧地址。canonical 指错，谷歌可能把你真正想收录的页面当成重复页。</p>
+<p>第五项，看 sitemap.xml 里的链接是不是都能直接打开，站点地图报告里有没有做到 0 错误、0 警告。把站点地图里的几条链接复制到浏览器里点开，确认不是 404，也不是跳到别的页。我这边截至 12 月 28 日，站点地图 57 个网址、0 错误、0 警告，但状态仍为待处理。这说明「提交成功、没有报错」和「谷歌已经处理完」是两回事。没报错，先保持；还在待处理，就继续等，同时把前面四项再核对一遍。</p>
+<p>这 5 项查完，还有一个操作上的坑要避开：不要改完一点，就疯狂点「请求编入索引」。这个按钮有配额，也不是改一次就保证收录。遇到拒绝，或者点完仍然显示无法识别，并不说明站废了，只说明谷歌还没按你的节奏处理。反复点、反复焦虑，解决不了排队问题。技术硬伤排掉之后，把力气放到内链和页面本身，比一天点十次请求更有用。</p>
+
+<h2>第二步：把首页和重点文章的内链打通，别让内页成孤岛</h2>
+<p>谷歌爬虫是顺着链接爬的。站点地图是一份清单，告诉谷歌「这些地址存在」；真正让爬虫从首页走到内页、再从一篇文章走到另一篇，靠的还是页面上能点的链接。很多新站会出现我这边这种局面：首页已经被收录，甚至已经有了第一条搜索展现，但 /about/、/services/ 和文章页长期显示「Google 无法识别此网址」。原因常常不是这些页打不开，而是它们在站内几乎是孤岛：文章之间没有正文内链，首页也没有把核心支柱页推到浅层。</p>
+<p>补内链，我建议按这个做法来，别做成页脚堆一长串无关链接。</p>
+<p>第一，每篇新文正文里，自然连出 3 到 5 条站内相关文章。链接文字直接写那篇讲什么，别写「点击这里」。读者顺着读下去能点进去，爬虫也能顺着主题走。比如写收录排查，就可以连到入门该做的事、页面规模怎么控制、长问题怎么写、没流量时怎么排查。</p>
+<p>第二，回头翻新老文章，把链接指回新的支柱页。老文如果还是孤岛，新文写得再完整，爬虫也不一定从老文走到新文。首页列表能让人看到新文，正文互链才能让主题连成一片。</p>
+<p>第三，关于页、服务页这种核心页，不要只靠导航存在。导航当然要有，但正文里如果完全不提它们，这些页对爬虫来说仍然偏浅、偏孤。写到「自己查不动」或「想了解建站记录」时，自然给一个入口就够了，不必每段都塞。</p>
+<p>落到这篇，我在正文里连出这些站内文章，方便你按主题继续看：<a href="../2026-12-19-guge-seo-rumen/">谷歌官方 SEO 入门指南里真正该做的几件事</a>，先把谷歌自己都说不用死盯的项目放下；<a href="../2026-12-27-xinzhan-350-ye-ian-nuttall/">Ian Nuttall 新站只做约 350 页的案例拆解</a>，看新站为什么不必一上来铺上万页；<a href="../2026-12-10-seo-geo-shicao/">SEO / GEO 长问题实操指南</a>，把用户真正会问的长问题写进页面；<a href="../2026-12-12-wangzhan-mei-liuliang/">网站没流量时的 5 步排查顺序</a>，收录之后如果还是没流量，按那 5 步继续查。另外也可以对照 <a href="../2026-12-25-ai-crawler-llms-txt/">AI 爬虫与 llms.txt 实操说明</a>：爬虫来过、文件被抓过，都不等于页面已经被谷歌识别，更不等于有人进站。</p>
+<p>内链补完之后，判断标准很具体：打开首页，能不能在很少几次点击内到达关于页、服务页和核心支柱文；打开一篇新文，正文里能不能走到至少三篇相关旧文；打开一篇旧文，能不能走回这篇新的排查指南。做不到，就还是孤岛，先别怪谷歌慢。</p>
+
+<h2>第三步：新站内容别贪多，先写能直接回答搜索词的支柱页</h2>
+<p>技术硬伤排了，内链也开始通了，下一步才轮到内容。新站最容易犯的错，是觉得页数少所以不被收录，于是用 AI 批量铺几千个空壳页。页是多了，但每页都答不完一个真实问题，标题空，正文薄，页与页之间还互相重复。谷歌要消化的是有用页面，不是文件夹里的网址数量。</p>
+<p>谷歌搜索和 AI 搜索，也就是大家说的 GEO，底线其实是同一条：页面得先能被找到，再能把一个问题答清楚。ChatGPT、Perplexity 这类工具要摘取和引用，也是先找结构清楚、答案靠前、有具体步骤的页面。你如果一上来铺几千个空壳页，谷歌更难看懂你的主题，AI 也摘不到能直接用的答案。</p>
+<p>所以新站前几周，我更建议先控制页面规模，把核心问题写透。一篇能当支柱页的文章，至少做到这几件事。H1 直接对上用户会搜的那句话，比如「新站谷歌不收录怎么办」，而不是一句只有自己懂的心情标题。下面用清楚的 H2 把排查顺序拆开，每节讲步骤、讲坑、讲判断标准。能写一手记录的，就写自己后台里真实看到的状态和日期，不要编一个「客户三天收录」的故事。页面打开后，第一段最好就能让人知道这篇要解决什么，别先铺三百字空话。</p>
+<p>我自己这个站，截至 12 月 28 日站点地图里是 57 个网址，页数并不夸张。眼下的问题也不是页太少，而是首页已经有了第一条展现，/about/、/services/ 和最近几篇新文章却还停在「Google 无法识别此网址」。这时候再去堆页，只会让排队的网址更多。更该做的，是把已经写出来的核心页写清楚、链清楚，让谷歌和 AI 都能顺着主题读下去。</p>
+<p>内容写完，用两个很土但有效的办法自检。第一个，把标题里的搜索词拿到谷歌里搜，看前排页面都在回答什么，你的 H2 有没有把这些追问接住。第二个，把同一个问题丢给 ChatGPT 或 Perplexity，看它引用的页面是怎么组织答案的：是不是先给结论，再给步骤，再给限制条件。你的页面如果只有情绪、没有步骤，就还不够格当支柱页。</p>
+
+<h2>第四步：前 30 天该盯什么、不该乱花什么钱</h2>
+<p>新站前 30 天，最值钱的不是天天改版，而是固定节奏看少数几个指标。Search Console 的数据本身就有延迟，常见是晚两到三天。你今天改了标题，明天后台没动，不代表改错了，更不代表该把 URL 换掉。</p>
+<p>我建议每周固定看一次，不要一天刷八遍。每周看这三样就够。</p>
+<p>第一，看站点地图状态。提交时间、网址数量、有没有错误和警告、状态是成功还是仍待处理。我这边 12 月 27 日 21:26 提交的 57 个网址，到 12 月 28 日仍是待处理、0 错误、0 警告。待处理可以继续观察，有错误才先修。</p>
+<p>第二，看近 28 天的曝光与页面。先看有没有从 0 变成 1，再看是哪些页面开始有展现。我这边从 12 月 9 日统计周期起，连续 17 天到 12 月 25 日，曝光和点击都是 0；12 月 26 日首页才出现第一条展现，平均排名第 5 位，点击仍为 0。有了第一条展现，下一步是盯它能不能稳住、内页会不会跟上，而不是立刻要求点击暴涨。</p>
+<p>第三，抽查核心页的收录状态。至少抽首页、关于页、服务页，再加两三篇你最想被搜到的文章。首页已收录、内页仍「无法识别」，就继续补内链、等处理，不要把所有内页一次性删掉重发。</p>
+<p>前 30 天不该乱花的钱，也说清楚。别急着买垃圾外链。新站连内页都还没被识别，外链买回来，既贵，也不解决抓取和内容问题，还可能把站带进垃圾链接的坑。也别因为 2 到 3 天的数据延迟，就频繁改 URL 或删页。URL 一改，旧地址的识别进度作废，新地址又要从「无法识别」重新排队。页面写得不够好，优先改标题、补步骤、补内链，先保住原网址。</p>
+<p>如果你按上面四步做完，技术项是 200、robots 没误封、没有 noindex、canonical 指对、站点地图能打开且无报错，内链也通了，那就进入等待和每周复查。新站从 0 曝光到第一条展现，我自己走了十几天，中间首页先被收录，曝光却继续挂零。这个过程不好看，但它是真实进度。把能查的查完，比天天换方案更接近破零。</p>
+<p>如果你自己不想一项项对着查，可以去看 <a href="/services/">新站收录与 SEO / GEO 体检报告（¥299 起）</a>，服务页里写了体检会实查哪些项目：收录现状、站点地图、页面基础结构和内链。它只把能核对的问题理清楚，不承诺包排第一，也不承诺一定被 AI 引用。想先了解我是谁、这个站怎么从零记到现在，可以看 <a href="/about/">关于癸卯先生</a>。建站记录都按真实进度写在博客里，你也可以先自己按这篇的顺序查一遍。</p>
+    </div>
+    <aside class="service-cta">
+      <p>新站卡在「Google 无法识别此网址」、站点地图长期待处理时，可以先按本文四步自查；不想一项项对着看，再打开 <a href="/services/">新站收录与 SEO / GEO 体检报告（¥299 起）</a>，或到 <a href="/about/">关于癸卯先生</a> 了解建站记录。体检只梳理能实查的问题，不承诺包排第一。</p>
+    </aside>
+    <section class="related-posts">
+      <h2>相关阅读</h2>
+      <ul>
+        <li><a href="../2026-12-19-guge-seo-rumen/">谷歌官方 SEO 入门指南里真正该做的几件事</a></li>
+        <li><a href="../2026-12-27-xinzhan-350-ye-ian-nuttall/">Ian Nuttall 新站只做约 350 页的案例拆解</a></li>
+        <li><a href="../2026-12-12-wangzhan-mei-liuliang/">网站没流量时的 5 步排查顺序</a></li>
+        <li><a href="../2026-12-26-shouye-16-fenzhong-shoulu-0-dianji/">首页 16 分钟被谷歌收录，为什么一周后还是 0 点击？新站 SEO / GEO 真实建站记录</a></li>
+      </ul>
+    </section>
+    <p class="back-home"><a href="../../">返回首页</a></p>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>癸卯先生的 SEO / GEO 博客 · 作者：<a href="https://x.com/ruoshui_ai" rel="me noopener" target="_blank">癸卯先生的 X 账号</a></p>
+  </div>
+</footer>
+</body>
+</html>
