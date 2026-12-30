@@ -1,0 +1,78 @@
+/* AI 工具自助渠道入口：导航、首页置顶、文章底部 */
+
+.site-nav a.nav-promo {
+  color: #d7e0ee;
+}
+
+.pin-promo {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 5px solid #ffc43d;
+  border-radius: 14px;
+  padding: 20px 24px 22px;
+  margin: 0 0 28px;
+}
+.pin-promo .pin-label {
+  display: inline-block;
+  margin: 0 0 8px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #fff8e6;
+  border: 1px solid #f3dfa4;
+  color: var(--accent);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.pin-promo h2 {
+  margin: 0 0 8px;
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+.pin-promo p {
+  margin: 0 0 14px;
+}
+.promo-btn {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: var(--brand);
+  color: #fff;
+  font-weight: 700;
+}
+.promo-btn:hover,
+.promo-btn:focus {
+  text-decoration: none;
+  color: #ffc43d;
+}
+
+.article-promo {
+  margin-top: 28px;
+  padding: 16px 20px;
+  background: #f7f8fb;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.article-promo p {
+  margin: 0 0 10px;
+}
+.article-promo p:last-child {
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .pin-promo {
+    padding: 16px 18px 18px;
+    border-radius: 10px;
+  }
+  .pin-promo h2 {
+    font-size: 1.15rem;
+  }
+  .article-promo {
+    padding: 14px 16px;
+  }
+  .promo-btn {
+    display: block;
+    text-align: center;
+  }
+}
